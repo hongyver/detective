@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html class="img-no-display"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"><meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- CSS only -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-0evHe/X+R7YkIZDRvuzKMRqM+OrBnVFBL6DOitfPri4tjfHxaWutUpFmBp4vmVor" crossorigin="anonymous">
+<link rel="stylesheet" href="style.css">
+<title>ARDOUR</title>
+
+<script type="text/javascript" src="data.js"></script>
+<script>
+    function get_query(){
+        var url = document.location.href;
+        var qs = url.substring(url.indexOf('?') + 1).split('&');
+        for(var i = 0, result = {}; i < qs.length; i++){
+            qs[i] = qs[i].split('=');
+            result[qs[i][0]] = decodeURIComponent(qs[i][1]);
+        }
+        return result;
+    }
+    var result = get_query();
+    console.log("Case No : " + result.caseno);
+    console.log("Suspect : " + result.suspectno);
+    console.log("CaseCard : " + result.casecardno);
+
+    window.onload = function() {
+        DisplaySuspectCasecard();      
+    }
+</script>
+
+</head>
+<body style="background-image: url('detective-board1.jpeg');">
+    <iframe src="./header.html" onload="this.before((this.contentDocument.body||this.contentDocument).children[0]);this.remove()"> </iframe>
+
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <h1>Suspect</h1>
+                <p id="suspect">
+                <!-- <div name="suspectno" value="" onclick="">
+                    ...
+                </div> -->
+                </p>
+            </div>
+            <div class="col">
+                <h1>CaseCard</h1>
+                <p id="casecard">
+                <!-- <div name="casecardno" value="" onclick="">
+                    ...
+                </div> -->                
+                </p>
+            </div>
+        </div>
+    </div>
+    <p id="infowindow">
+        <!-- <div id="subinfowindow">
+            info windows....
+        </div>             -->
+    </p>
+    <button class="btn btn-primary btn-lg" onclick = "location.href = 'ardour.html'">홈으로</button>
+    <button class="btn btn-primary btn-lg" onclick = "window.location.reload()">재설정</button>
+    
+
+<script>
+    let s = 0;
+    let c = 0;
+
+    function ChangeSuspect( suspectno) {
+        if(s == suspectno)
+            return;
+        s = suspectno;
+        DisplayInfo(0);
+        DisplaySuspectCasecard();
+    }
+    function ChangeCaseCard( casecardno) {
+        if(c == casecardno)
+            return;
+        c = casecardno;
+        DisplayInfo(0);
+        DisplaySuspectCasecard();
+    }
+
+    function DisplaySuspectCasecard() {
+
+        let parent = document.getElementById("suspect");
+        let child = document.getElementById("sub-suspect");
+        while(child != null) {
+            parent.removeChild(child);
+            child = document.getElementById("sub-suspect");
+        }
+
+        let tagArea = document.getElementById('suspect');
+        suspect[result.caseno].forEach(function(element, index, array) {
+            
+            index++;
+            newtag = document.createElement('div');
+            if( s == index)
+                newtag.setAttribute('class', "display-6 p-3 mb-2 bg-primary text-white");
+            else                
+                newtag.setAttribute('class', "display-6 p-3 mb-2 bg-secondary text-white");
+            newtag.setAttribute('onclick', "ChangeSuspect(" + index + ")");
+            newtag.setAttribute('name', "suspectno");
+            newtag.setAttribute('value', index+1);
+            newtag.setAttribute('id', "sub-suspect");
+            
+            newtag.innerHTML = element;
+            tagArea.appendChild(newtag);
+        });
+
+        parent = document.getElementById("casecard");
+        child = document.getElementById("sub-casecard");
+        while(child != null) {
+            parent.removeChild(child);
+            child = document.getElementById("sub-casecard");
+        }        
+
+        tagArea = document.getElementById('casecard');
+        casecard[result.caseno].forEach(function(element, index, array){
+
+            index++;
+            newtag = document.createElement('div');
+            if( c == index)
+                newtag.setAttribute('class', "display-6 p-3 mb-2 bg-primary text-white");
+            else   
+                newtag.setAttribute('class', "display-6 p-3 mb-2 bg-secondary text-white");
+            newtag.setAttribute('onclick', "ChangeCaseCard( " + index + ")");
+            newtag.setAttribute('name', "casecardno");
+            newtag.setAttribute('value', index+1);
+            newtag.setAttribute('id',"sub-casecard");
+            newtag.innerHTML = element;
+            tagArea.appendChild(newtag);
+        }); 
+    }
+
+    function DisplayInfo(selectedno) {
+        
+        if(s ==0 || c == 0)
+            return;
+
+        let letter = [ '', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p' ];
+        console.log("s : " + s + " c : " + c);
+        let msgs = new Map(desc[result.caseno]);
+        console.log(msgs);
+        let key = s + letter[c];
+        console.log(key);
+        let msg = msgs.get(key);
+        console.log(msg);
+
+        let parent = document.getElementById("infowindow");
+        let child = document.getElementById("subinfowindow");
+        while(child != null) {
+            parent.removeChild(child);
+            child = document.getElementById("subinfowindow");
+        }
+
+        tagArea = document.getElementById('infowindow');
+        msg.forEach(function(element, index, array) {
+
+            index++;
+            newtag = document.createElement('div');
+            newtag.setAttribute('class', "card");
+            if(selectedno != 0) {
+                if(selectedno == index) {
+                    newtag.setAttribute('style', "visibility:visible;");
+                    //newtag.setAttribute('class', "display-6 p-3 mb-2 bg-primary text-white");
+                    newtag.setAttribute('style', "color:black;");
+                } else {
+                    newtag.setAttribute('style', "visibility:hidden;");
+                }
+            } else {
+                newtag.setAttribute('style', "font visibility:visible;");
+                if( index == 1) {
+                    //newtag.setAttribute('class', "display-6 p-3 mb-2 bg-secondary text-black");
+                    newtag.setAttribute('style', "color:red;");
+                } else {
+                    //newtag.setAttribute('class', "display-6 p-3 mb-2 bg-secondary text-red");
+                    newtag.setAttribute('style', "color:black;");
+                }
+            }
+            newtag.setAttribute('onclick', "InformationWindowSelect(" + index + ")");
+            newtag.setAttribute('id', "subinfowindow");
+            newtag.innerHTML = element;
+            tagArea.appendChild(newtag);
+        });        
+    }
+
+    function InformationWindowSelect(InformationNo) {
+        console.log("click msg :" + InformationNo);
+
+        DisplayInfo(InformationNo);
+
+        let parent = document.getElementById("suspect");
+        let child = document.getElementById("sub-suspect");
+        while(child != null) {
+            parent.removeChild(child);
+            child = document.getElementById("sub-suspect");
+        }
+
+        parent = document.getElementById("casecard");
+        child = document.getElementById("sub-casecard");
+        while(child != null) {
+            parent.removeChild(child);
+            child = document.getElementById("sub-casecard");
+        }        
+        
+    }
+</script>    
+
+<!-- JavaScript Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js" integrity="sha384-pprn3073KE6tl6bjs2QrFaJGz5/SUsLqktiwsUTF55Jfv3qYSDhgCecCxMW52nD2" crossorigin="anonymous"></script>   
+</body>
+</html>

@@ -1,0 +1,39 @@
+body {
+    background-color:black;
+    color: white;
+}
+
+body .maintitle {
+    font-size:xx-large;
+}
+
+li {
+    font-size:xx-large;
+}
+
+.selected {
+    font-size:xx-large;
+    background-color: white;
+    color: blue;
+    border:5px gray;
+    padding: 10px;
+    margin: 10px;
+}
+
+.select {
+    font-size:xx-large;
+    background-color: white;
+    color: black;
+    border:5px gray;
+    padding: 10px;
+    margin: 10px;
+}
+
+#subinfowindow {
+    font-size:xx-large;
+    background-color: gray;
+    color: white;
+    border:5px black;
+    padding: 10px;
+    margin: 10px;
+}
