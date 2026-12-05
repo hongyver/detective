@@ -1,0 +1,11 @@
+# Secrets
+.env
+.env.*
+*.p8
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS
+.DS_Store
